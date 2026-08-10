@@ -1,42 +1,31 @@
-# sv
+# Example
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
-
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project
-npx sv create my-app
 ```
+<script lang="ts">
+    import BackBar from '$lib/BackBar.svelte';
 
-To recreate this project with the same configuration:
+    function handleBackClick() {
+        alert('Back button clicked');
+    }
+</script>
 
-```sh
-# recreate this project
-npx sv@0.17.0 create --template minimal --types ts --install npm Back_Bar
+<style>
+  :global(body) {
+    margin: 0;
+    background: #000;
+    color: #fff;
+  }
+
+  .screen {
+    min-height: 100vh;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+
+<div class="screen">
+    <BackBar webpageName="My Webpage" barWidth="600px" onBackClick={handleBackClick}/>
+</div>
 ```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
